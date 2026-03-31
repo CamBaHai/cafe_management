@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - Cafe Management</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f1ea; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; }
+        h2 { color: #6F4E37; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #6F4E37; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background-color: #5d4037; }
+        .links { margin-top: 15px; text-align: center; font-size: 14px; }
+        .links a { color: #6F4E37; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>☕ Cafe Login</h2>
+    <input type="text" id="username" placeholder="Tên đăng nhập">
+    <input type="password" id="password" placeholder="Mật khẩu">
+    <button onclick="handleLogin()">Đăng nhập</button>
+    <div class="links">
+        <a href="/forgot-password">Quên mật khẩu?</a> | <a href="/register">Đăng ký tài khoản</a>
+    </div>
+</div>
+
+<script>
+    async function handleLogin() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+        });
+
+        const result = await response.text();
+        if (response.ok) {
+            localStorage.setItem('token', result); // Lưu "Vé" vào trình duyệt
+            alert('Đăng nhập thành công! Token của bạn đã được lưu.');
+            // Sau này sẽ chuyển hướng tới trang chủ: window.location.href = '/home';
+        } else {
+            alert('Lỗi: ' + result);
+        }
+    }
+</script>
+</body>
+</html>
