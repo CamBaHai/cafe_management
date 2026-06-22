@@ -25,7 +25,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // Tắt tính năng bảo vệ CSRF vì chúng ta xài Token rồi
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/login","/register", "/forgot-password").permitAll() // MỞ CỬA TỰ DO: Ai cũng vào được khu vực Đăng nhập/Đăng ký
+                        .requestMatchers("/api/auth/**", "/login","/register", "/forgot-password","/css/**","/js/**").permitAll() // MỞ CỬA TỰ DO: Ai cũng vào được khu vực Đăng nhập/Đăng ký
                         .anyRequest().authenticated() // CÁC KHU VỰC KHÁC: Bắt buộc phải có vé (Token)
                 )
                 .sessionManagement(session -> session

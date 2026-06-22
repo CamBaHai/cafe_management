@@ -3,6 +3,8 @@ package com.cafe.management.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "orders")
@@ -19,4 +21,7 @@ public class Order {
     private LocalDateTime orderDate;
     private Double totalAmount;
     private String status;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<OrderDetail> orderDetails = new ArrayList<>();
 }

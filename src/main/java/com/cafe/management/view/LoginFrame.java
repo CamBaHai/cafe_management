@@ -2,7 +2,9 @@ package com.cafe.management.view;
 
 import com.cafe.management.service.AuthService;
 import com.cafe.management.dto.LoginRequest;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 import com.cafe.management.dto.LoginResponse;
 
@@ -19,46 +21,104 @@ public class LoginFrame extends JFrame {
     private MainDashboard mainDashboard;
 
     @Autowired
+    @Lazy
     private RegisterFrame registerFrame;
+
+    @Autowired
+    private CustomComponent component;
 
     private JTextField txtUsername;
     private JPasswordField txtPassword;
 
+    // Định nghĩa các mã màu từ bản thiết kế
+    private Color bgBrown = new Color(78, 56, 49);
+    private Color goldColor = new Color(218, 165, 32);
 
-    public LoginFrame() {
-        setTitle("Cafe Management - Desktop");
-        setSize(350, 300);
+    public LoginFrame(){
+    }
+    @PostConstruct
+    public void initLoginUI() {
+        setTitle("Sign In");
+        setSize(400, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
+        getContentPane().setBackground(bgBrown);
 
-        // Form đăng nhập
-        add(new JLabel(" Tên đăng nhập:"));
+        // Panel chính chứa toàn bộ nội dung
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+        mainPanel.setBackground(bgBrown);
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(40, 40, 40, 40));
+
+        // Tiêu đề
+        JLabel lblTitle = new JLabel("Sign in to your account");
+        lblTitle.setFont(new Font("Segoe UI", Font.PLAIN, 20));
+        lblTitle.setForeground(Color.WHITE);
+        lblTitle.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+        mainPanel.add(lblTitle);
+        mainPanel.add(Box.createRigidArea(new Dimension(0, 30)));
+
+        // --- Các trường nhập liệu ---
         txtUsername = new JTextField();
-        add(txtUsername);
+        JPanel userPanel = component.createCustomField("Username", "👤", txtUsername);
+        userPanel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT); // <-- THÊM DÒNG NÀY
+        mainPanel.add(userPanel);
+        mainPanel.add(Box.createRigidArea(new Dimension(0, 20)));
 
-        add(new JLabel(" Mật khẩu:"));
         txtPassword = new JPasswordField();
-        add(txtPassword);
+        JPanel passPanel = component.createCustomField("Password", "🔑", txtPassword);
+        passPanel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT); // <-- THÊM DÒNG NÀY
+        mainPanel.add(passPanel);
+        mainPanel.add(Box.createRigidArea(new Dimension(0, 25)));
 
-        // Nút Đăng nhập
-        JButton btnLogin = new JButton("Đăng Nhập");
+        // --- Nút Đăng nhập ---
+        JButton btnLogin = new JButton("Sign In");
+        btnLogin.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        btnLogin.setBackground(goldColor);
+        btnLogin.setForeground(Color.WHITE);
+        btnLogin.setFocusPainted(false);
+        btnLogin.setBorderPainted(false);
+        btnLogin.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnLogin.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45)); // Chiều cao nút
         btnLogin.addActionListener(e -> handleLogin());
-        add(btnLogin);
+        btnLogin.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT); // <-- THÊM DÒNG NÀY
+        mainPanel.add(btnLogin);
+        mainPanel.add(Box.createRigidArea(new Dimension(0, 5)));
 
-        // NÚT QUÊN MẬT KHẨU
-        JButton btnForgot = new JButton("Quên mật khẩu?");
-        btnForgot.setBorderPainted(false);
+        // --- Nút Quên mật khẩu ---
+        JButton btnForgot = new JButton("Forgot my password?");
+        btnForgot.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        btnForgot.setForeground(new Color(200, 200, 200));
         btnForgot.setContentAreaFilled(false);
-        btnForgot.setForeground(Color.BLUE);
+        btnForgot.setBorderPainted(false);
+        btnForgot.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnForgot.setAlignmentX(java.awt.Component.RIGHT_ALIGNMENT);
         btnForgot.addActionListener(e -> showForgotDialog());
-        add(btnForgot);
 
-        JButton btnGoRegister = new JButton("Chưa có tài khoản? Đăng ký ngay");
-        btnGoRegister.addActionListener(e -> {
-            registerFrame.setVisible(true); // Hiện màn hình đăng ký
-        });
-        add(btnGoRegister);
+        // Gói nút forgot vào panel để căn phải
+        JPanel forgotPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        forgotPanel.setBackground(bgBrown);
+        forgotPanel.add(btnForgot);
+        forgotPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 30));
+        forgotPanel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT); // <-- THÊM DÒNG NÀY
+        mainPanel.add(forgotPanel);
+
+        mainPanel.add(Box.createRigidArea(new Dimension(0, 40)));
+
+        // --- Nút Đăng ký ---
+        JButton btnGoRegister = new JButton("Register");
+        btnGoRegister.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        btnGoRegister.setBackground(Color.WHITE);
+        btnGoRegister.setForeground(goldColor);
+        btnGoRegister.setFocusPainted(false);
+        btnGoRegister.setBorderPainted(false);
+        btnGoRegister.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnGoRegister.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
+        btnGoRegister.addActionListener(e -> registerFrame.setVisible(true));
+        btnGoRegister.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT); // <-- THÊM DÒNG NÀY
+        mainPanel.add(btnGoRegister);
+
+        add(mainPanel);
     }
 
     private void handleLogin() {
